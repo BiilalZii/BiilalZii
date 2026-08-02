@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}الرئيسية - الخدمات الاجتماعية{% endblock %}
+
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-speedometer2 me-2"></i>لوحة التحكم</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card p-3" style="border-color:#0d6efd;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small">الموظفون</div>
+                    <h3 class="mb-0">{{ stats.employees }}</h3>
+                </div>
+                <i class="bi bi-people fs-1 text-primary opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3" style="border-color:#198754;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small">القروض النشطة</div>
+                    <h3 class="mb-0">{{ stats.credits }}</h3>
+                </div>
+                <i class="bi bi-cash-stack fs-1 text-success opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3" style="border-color:#fd7e14;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small">المنح المسجلة</div>
+                    <h3 class="mb-0">{{ stats.aides }}</h3>
+                </div>
+                <i class="bi bi-gift fs-1 text-warning opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3" style="border-color:#6f42c1;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small">إجمالي المنح</div>
+                    <h3 class="mb-0">{{ "%.0f"|format(stats.total_aide) }}</h3>
+                </div>
+                <i class="bi bi-currency-exchange fs-1 text-purple opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="mb-3">إجراءات سريعة</h5>
+            <div class="d-grid gap-2">
+                <a href="{{ url_for('add_employee') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-person-plus me-2"></i>إضافة موظف جديد
+                </a>
+                <a href="{{ url_for('add_credit') }}" class="btn btn-outline-success">
+                    <i class="bi bi-plus-circle me-2"></i>تسجيل قرض جديد
+                </a>
+                <a href="{{ url_for('add_aide') }}" class="btn btn-outline-warning">
+                    <i class="bi bi-gift me-2"></i>تسجيل منحة جديدة
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="mb-3">معلومات النظام</h5>
+            <ul class="list-unstyled mb-0">
+                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>قروض بدون فوائد (سلف + مستلزمات)</li>
+                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>منح غير مستردة (ولادة، ختان، زواج، وفاة، عمرة، حج)</li>
+                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>إدارة كاملة للموظفين والوثائق</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

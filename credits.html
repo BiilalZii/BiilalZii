@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}القروض{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-cash-coin me-2"></i>قائمة القروض</h3>
+    <a href="{{ url_for('add_credit') }}" class="btn btn-success">
+        <i class="bi bi-plus-circle me-1"></i> قرض جديد
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الموظف</th>
+                    <th>نوع القرض</th>
+                    <th>المبلغ</th>
+                    <th>عدد الأشهر</th>
+                    <th>رقم الشيك</th>
+                    <th>تاريخ الشيك</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in credits %}
+                <tr>
+                    <td>{{ c.ID }}</td>
+                    <td>{{ c.Name_AR or c.Name }}</td>
+                    <td>{{ c.Type_Credit }}</td>
+                    <td>{{ "%.2f"|format(c.Montant) }}</td>
+                    <td>{{ c.Months }}</td>
+                    <td>{{ c.N_check or '-' }}</td>
+                    <td>{{ c.D_check or '-' }}</td>
+                    <td>
+                        <span class="badge {% if c.Status == 'نشط' %}bg-success{% else %}bg-secondary{% endif %}">
+                            {{ c.Status }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('edit_credit', id=c.ID) }}" class="btn btn-sm btn-outline-primary btn-action">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{{ url_for('delete_credit', id=c.ID) }}" class="btn btn-sm btn-outline-danger btn-action"
+                           onclick="return confirm('هل أنت متأكد من حذف هذا القرض؟')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="text-center text-muted py-4">لا توجد قروض مسجلة</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

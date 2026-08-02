@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}الموظفون{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-person-badge me-2"></i>قائمة الموظفين</h3>
+    <a href="{{ url_for('add_employee') }}" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i> إضافة موظف
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الاسم</th>
+                    <th>الاسم بالعربية</th>
+                    <th>الجنس</th>
+                    <th>رقم RIP</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in employees %}
+                <tr>
+                    <td>{{ e.ID }}</td>
+                    <td>{{ e.Name }}</td>
+                    <td>{{ e.Name_AR or '-' }}</td>
+                    <td>{{ e.Sex or '-' }}</td>
+                    <td>{{ e.RIP or '-' }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_employee', id=e.ID) }}" class="btn btn-sm btn-outline-primary btn-action">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{{ url_for('delete_employee', id=e.ID) }}" class="btn btn-sm btn-outline-danger btn-action"
+                           onclick="return confirm('هل أنت متأكد من حذف هذا الموظف؟')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">لا يوجد موظفون بعد</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
