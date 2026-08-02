@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}المنح{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-gift me-2"></i>قائمة المنح</h3>
+    <a href="{{ url_for('add_aide') }}" class="btn btn-warning">
+        <i class="bi bi-plus-circle me-1"></i> منحة جديدة
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>الموظف</th>
+                    <th>نوع المنحة</th>
+                    <th>المبلغ</th>
+                    <th>نوع الوثيقة</th>
+                    <th>رقم الوثيقة</th>
+                    <th>تاريخ الوثيقة</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in aides %}
+                <tr>
+                    <td>{{ a.ID }}</td>
+                    <td>{{ a.Name_AR or a.Name }}</td>
+                    <td>{{ a.Type_AIDE }}</td>
+                    <td>{{ "%.2f"|format(a.Montant) if a.Montant else '-' }}</td>
+                    <td>{{ a.Type_Doc or '-' }}</td>
+                    <td>{{ a.N_Doc or '-' }}</td>
+                    <td>{{ a.Date_Doc or '-' }}</td>
+                    <td>
+                        <span class="badge bg-info">{{ a.Status }}</span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('edit_aide', id=a.ID) }}" class="btn btn-sm btn-outline-primary btn-action">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{{ url_for('delete_aide', id=a.ID) }}" class="btn btn-sm btn-outline-danger btn-action"
+                           onclick="return confirm('هل أنت متأكد من حذف هذه المنحة؟')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="text-center text-muted py-4">لا توجد منح مسجلة</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

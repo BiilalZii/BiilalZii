@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'تعديل موظف' if employee else 'إضافة موظف' }}{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">
+    <i class="bi bi-person-plus me-2"></i>
+    {{ 'تعديل بيانات الموظف' if employee else 'إضافة موظف جديد' }}
+</h3>
+
+<div class="card p-4" style="max-width: 600px;">
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">الاسم (باللاتينية) *</label>
+            <input type="text" name="name" class="form-control" required
+                   value="{{ employee.Name if employee else '' }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">الاسم بالعربية</label>
+            <input type="text" name="name_ar" class="form-control"
+                   value="{{ employee.Name_AR if employee else '' }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">الجنس</label>
+            <select name="sex" class="form-select">
+                <option value="">-- اختر --</option>
+                <option value="ذكر" {% if employee and employee.Sex == 'ذكر' %}selected{% endif %}>ذكر</option>
+                <option value="أنثى" {% if employee and employee.Sex == 'أنثى' %}selected{% endif %}>أنثى</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">رقم RIP</label>
+            <input type="text" name="rip" class="form-control"
+                   value="{{ employee.RIP if employee else '' }}">
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg me-1"></i> حفظ
+            </button>
+            <a href="{{ url_for('employees') }}" class="btn btn-secondary">إلغاء</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
